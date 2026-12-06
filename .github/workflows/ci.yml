@@ -1,0 +1,94 @@
+name: CI
+
+# The public repository's own checks.
+#
+# This file is a mirror artefact: it lives in the development repository and is
+# copied out with the rest of the package on each release. Edit it there, never
+# in the public repository — the next release would overwrite it.
+#
+# The published repository states that pull requests are not accepted, so its
+# checks are the only evidence a reader has that the source they are about to
+# depend on passes anything. A green run they can click into is worth more than
+# a claim in the README.
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Pinned, so a validator release never silently changes what "passes".
+  EPUBCHECK_VERSION: '5.4.0'
+
+jobs:
+  test:
+    name: PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 8.3 is the floor the library declares and enforces at runtime; 8.4 is
+        # what most people will actually run it on.
+        php: ['8.3', '8.4']
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mbstring, xmlwriter, zlib
+          coverage: none
+          tools: composer:v2
+
+      # The integration tests validate every test publication with EPUBCheck
+      # and open the archive with Info-ZIP's unzip. They skip cleanly when the
+      # tools are absent, which would quietly hollow out the suite — so both are
+      # installed rather than left to whatever the image happens to ship.
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Install EPUBCheck
+        run: |
+          curl -fsSL --retry 5 --retry-all-errors \
+            "https://github.com/w3c/epubcheck/releases/download/v${EPUBCHECK_VERSION}/epubcheck-${EPUBCHECK_VERSION}.zip" \
+            -o "$RUNNER_TEMP/epubcheck.zip"
+          unzip -q "$RUNNER_TEMP/epubcheck.zip" -d "$RUNNER_TEMP"
+          echo "EPUBCHECK_JAR=$RUNNER_TEMP/epubcheck-${EPUBCHECK_VERSION}/epubcheck.jar" >> "$GITHUB_ENV"
+
+      - name: Cache Composer packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/composer
+          key: composer-${{ runner.os }}-php${{ matrix.php }}-${{ hashFiles('composer.json') }}
+          restore-keys: composer-${{ runner.os }}-php${{ matrix.php }}-
+
+      # `update`, not `install`: a library ships no composer.lock, so this also
+      # tells us when a dependency's newest release breaks the build — which is
+      # the version a fresh `composer require` would resolve to.
+      - name: Install dependencies
+        run: composer update --prefer-dist --no-progress --no-interaction
+
+      # Not --strict: it rejects unbound constraints such as "php": ">=8.3",
+      # which is the constraint this library actually means.
+      - name: Validate composer.json
+        run: composer validate --no-check-lock
+
+      # The limit is stated rather than inherited: PHPStan's parallel workers
+      # die with an incomplete result, not a clean failure, at a default 128M.
+      - name: PHPStan (level 8)
+        run: vendor/bin/phpstan analyse --no-progress --memory-limit=1G
+
+      # Fails the run if the integration tests skipped: a green run that never
+      # reached EPUBCheck would claim something it did not check.
+      - name: PHPUnit
+        run: vendor/bin/phpunit --fail-on-skipped

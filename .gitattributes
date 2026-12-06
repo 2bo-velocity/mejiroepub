@@ -1,0 +1,2 @@
+# Fixtures are compared byte for byte; never let line-ending conversion touch them.
+/tests/Fixtures/** -text

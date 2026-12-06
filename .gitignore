@@ -1,0 +1,8 @@
+/vendor/
+/composer.lock
+/.phpunit.cache/
+/.phpstan.cache/
+# Only the examples' output. release-engine.sh will feed this file to rsync as
+# the publish manifest, so anything ignored here never reaches the public
+# repository — keep the patterns narrow (test fixtures are source).
+/examples/*.epub

@@ -1,0 +1,57 @@
+{
+    "name": "2bo-velocity/mejiroepub",
+    "description": "A modern, stream-first, and memory-efficient EPUB 3 generation engine for PHP 8.3+.",
+    "type": "library",
+    "keywords": [
+        "epub",
+        "epub3",
+        "ebook",
+        "stream",
+        "memory-efficient",
+        "japanese",
+        "vertical-writing",
+        "ruby"
+    ],
+    "homepage": "https://mejiroepub.com",
+    "license": "AGPL-3.0-or-later",
+    "authors": [
+        {
+            "name": "Yusuke Tsubonoue",
+            "email": "support@2bo-velocity.com",
+            "homepage": "https://github.com/2bo-velocity"
+        }
+    ],
+    "require": {
+        "php": ">=8.3",
+        "ext-hash": "*",
+        "ext-mbstring": "*",
+        "ext-xmlwriter": "*",
+        "ext-zlib": "*",
+        "psr/log": "^3.0"
+    },
+    "require-dev": {
+        "phpstan/phpstan": "^1.11",
+        "phpunit/phpunit": "^10.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "MejiroEPUB\\": "src/"
+        },
+        "files": [
+            "src/bootstrap.php"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "MejiroEPUB\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "stan": "phpstan analyse --no-progress"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable"
+}

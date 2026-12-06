@@ -1,0 +1,171 @@
+@charset "UTF-8";
+/*
+ * MejiroEPUB base stylesheet: vertical text (vertical-rl).
+ *
+ * Every rule says what it is for. Body text never gets a font family or a
+ * fixed size: reading systems let their users choose those, and fixing them
+ * here disables the reader's own controls (Kindle's mincho/gothic switch, the
+ * size slider everywhere). Status: checked with EPUBCheck, in a Blink
+ * browser, and on Kinokuniya's Kinoppy and Kobo; rules marked [unverified]
+ * still await a check on the readers named. Kindle apps do not open EPUB:
+ * Kindle is reached through Send to Kindle, which converts the file.
+ */
+
+/* The writing mode belongs on html: Apple Books and Kobo read it there to
+   decide the page layout, and ignore it on body. -epub- is the EPUB 3.0.1
+   alias older readers still need; -webkit- covers Apple Books and Kobo. */
+html {
+  -epub-writing-mode: vertical-rl;
+  -webkit-writing-mode: vertical-rl;
+  writing-mode: vertical-rl;
+}
+
+/* The cover page is horizontal whatever the book is, so the picture is laid
+   out against the screen's width and height, not rotated axes. Same class
+   name as the Japanese publishers' (Denshokyo) template, which readers in
+   Japan are tested against. */
+html.hltr {
+  -epub-writing-mode: horizontal-tb;
+  -webkit-writing-mode: horizontal-tb;
+  writing-mode: horizontal-tb;
+}
+
+/* Novels mark paragraphs with line breaks and indent with a full-width space
+   typed by the author, so add neither space between paragraphs nor an indent. */
+p {
+  margin: 0;
+  text-indent: 0;
+}
+
+/* Section title. Sized in em so it follows the reader's size setting. In
+   vertical-rl the block axis runs right to left, so the space after the
+   heading is margin-left. */
+h2 {
+  margin: 0 0 0 2em;
+  font-size: 1.4em;
+  font-weight: bold;
+  line-height: 1.4;
+}
+
+/* Two characters set across the column. */
+.tcy {
+  -epub-text-combine: horizontal;
+  -webkit-text-combine: horizontal;
+  text-combine-upright: all;
+}
+
+/* Emphasis dots. Sesame is the standard mark in vertical text. Italics are
+   cancelled: Japanese type has none and readers would slant the glyphs. */
+em.boten {
+  font-style: normal;
+  font-weight: inherit;
+  -epub-text-emphasis-style: filled sesame;
+  -webkit-text-emphasis-style: filled sesame;
+  text-emphasis-style: filled sesame;
+}
+
+/* Subheading ([…]{.subhead} in the MejiroPDF notation): a step below the
+   section title, and not left alone at the end of a page. In vertical-rl the
+   space before it is margin-right and the space after it margin-left. */
+h3 {
+  margin: 0 1em 0 1em;
+  font-size: 1.15em;
+  font-weight: bold;
+  line-height: 1.4;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+/* Footnote reference: a small raised number. In vertical text it is set across
+   the column, as tate-chu-yoko is, so "12" reads as one mark rather than two
+   stacked digits. Readers that open a note in a pop-up (Apple Books, Kobo) do
+   it because of epub:type="noteref", not because of this rule.
+   [unverified: Apple Books, Kobo, Send to Kindle] */
+a.noteref {
+  font-size: 0.7em;
+  line-height: 1;
+  vertical-align: super;
+  text-decoration: none;
+  -epub-text-combine: horizontal;
+  -webkit-text-combine: horizontal;
+  text-combine-upright: all;
+}
+
+/* The notes, after the section's last paragraph. Readers that show them in
+   the flow set them smaller with space before the first; in vertical-rl that
+   space is margin-right. */
+aside.footnote {
+  margin: 0;
+  font-size: 0.85em;
+}
+
+aside.footnote:first-of-type {
+  margin-right: 2em;
+}
+
+/* .keepnext in the MejiroPDF notation: keep this paragraph with the next.
+   The reader decides where pages break, so this is a request, like widows
+   and orphans; readers that ignore it lose nothing but the request. */
+p.keepnext {
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+/* Footnote back-link at the start of a note: the number, not a styled link. */
+a.backlink {
+  text-decoration: none;
+}
+
+/* An illustration placed in the text: a block of its own, never split across
+   pages. In vertical text the line runs top to bottom, so the height limit is
+   the one that keeps a tall picture from being cut; the width limit keeps a
+   wide one inside the page. 95% rather than 100% leaves room for the
+   reader's own margins. [checked: Kinoppy] [unverified: Kobo, Send to Kindle] */
+div.illust {
+  margin: 0 1em;
+  text-align: center;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+div.illust img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 95vh;
+}
+
+/* Cover page: the SVG wrapper scales the picture to fit the screen with its
+   proportions kept (preserveAspectRatio), which is the one method all major
+   readers agree on. */
+body.cover {
+  margin: 0;
+  padding: 0;
+}
+
+div.cover {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  text-align: center;
+}
+
+div.cover svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* StyleOptions */
+html {
+  -epub-text-orientation: upright;
+  -webkit-text-orientation: upright;
+  text-orientation: upright;
+}
+html.hltr {
+  -epub-text-orientation: mixed;
+  -webkit-text-orientation: mixed;
+  text-orientation: mixed;
+}
+p {
+  line-height: 1.75;
+}

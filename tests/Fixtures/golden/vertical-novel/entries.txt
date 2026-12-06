@@ -1,0 +1,10 @@
+mimetype	method=0	flags=0	size=20	crc=2cab616f
+META-INF/container.xml	method=8	flags=8	size=239	crc=f8ffa413
+EPUB/style/base.css	method=8	flags=8	size=5114	crc=c7fe0b22
+EPUB/images/cover.jpg	method=0	flags=0	size=31814	crc=1289ca75
+EPUB/xhtml/cover.xhtml	method=8	flags=8	size=743	crc=ba1679a9
+EPUB/images/img-0001.png	method=0	flags=0	size=1472	crc=afd180af
+EPUB/xhtml/sec-0001.xhtml	method=8	flags=8	size=1093	crc=3a69069d
+EPUB/xhtml/sec-0002.xhtml	method=8	flags=8	size=781	crc=82660baa
+EPUB/xhtml/nav.xhtml	method=8	flags=8	size=722	crc=a63eaf6a
+EPUB/package.opf	method=8	flags=8	size=1575	crc=b770dae5
