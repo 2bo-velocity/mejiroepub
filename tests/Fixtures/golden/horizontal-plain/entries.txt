@@ -1,6 +1,6 @@
 mimetype	method=0	flags=0	size=20	crc=2cab616f
 META-INF/container.xml	method=8	flags=8	size=239	crc=f8ffa413
-EPUB/style/base.css	method=8	flags=8	size=4330	crc=1546fe2f
-EPUB/xhtml/sec-0001.xhtml	method=8	flags=8	size=555	crc=740bd849
-EPUB/xhtml/nav.xhtml	method=8	flags=8	size=599	crc=5f735437
+EPUB/style/base.css	method=8	flags=8	size=4335	crc=f31be6b4
+EPUB/xhtml/sec-0001.xhtml	method=8	flags=8	size=559	crc=b0aa89f5
+EPUB/xhtml/nav.xhtml	method=8	flags=8	size=603	crc=2f779763
 EPUB/package.opf	method=8	flags=8	size=818	crc=b0ae2201

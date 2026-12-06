@@ -111,16 +111,22 @@ p.keepnext {
   break-after: avoid;
 }
 
-/* Footnote back-link at the start of a note: the number, not a styled link. */
+/* Footnote back-link at the start of a note: the number, not a styled link.
+   Set upright in one cell like the reference it answers — left alone, a
+   half-width digit lies on its side in a vertical line (seen on Kobo).
+   [checked: Kobo (sideways before this rule)] */
 a.backlink {
   text-decoration: none;
+  -epub-text-combine: horizontal;
+  -webkit-text-combine: horizontal;
+  text-combine-upright: all;
 }
 
 /* An illustration placed in the text: a block of its own, never split across
    pages. In vertical text the line runs top to bottom, so the height limit is
    the one that keeps a tall picture from being cut; the width limit keeps a
    wide one inside the page. 95% rather than 100% leaves room for the
-   reader's own margins. [checked: Kinoppy] [unverified: Kobo, Send to Kindle] */
+   reader's own margins. [checked: Kinoppy, Kobo] [unverified: Send to Kindle] */
 div.illust {
   margin: 0 1em;
   text-align: center;

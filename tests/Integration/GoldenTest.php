@@ -136,19 +136,24 @@ final class GoldenTest extends TestCase
         $files = [];
         $listing = '';
         foreach (ZipReader::read($zip) as $entry) {
+            [$size, $crc] = [$entry['size'], $entry['crc']];
+            if (\preg_match(self::TEXT_ENTRY, $entry['name']) === 1) {
+                // The generator stamp changes with every release; the golden
+                // should change when the output does, not when the version does.
+                // The size and CRC are of the same stamped-out text, or the
+                // listing would still move with the version.
+                $text = \str_replace(Version::generator(), 'MejiroEPUB {VERSION}', $entry['data']);
+                $files["files/{$entry['name']}"] = $text;
+                [$size, $crc] = [\strlen($text), \crc32($text)];
+            }
             $listing .= \sprintf(
                 "%s\tmethod=%d\tflags=%d\tsize=%d\tcrc=%08x\n",
                 $entry['name'],
                 $entry['method'],
                 $entry['flags'],
-                $entry['size'],
-                $entry['crc'],
+                $size,
+                $crc,
             );
-            if (\preg_match(self::TEXT_ENTRY, $entry['name']) === 1) {
-                // The generator stamp changes with every release; the golden
-                // should change when the output does, not when the version does.
-                $files["files/{$entry['name']}"] = \str_replace(Version::generator(), 'MejiroEPUB {VERSION}', $entry['data']);
-            }
         }
         $files['entries.txt'] = $listing;
         \ksort($files);

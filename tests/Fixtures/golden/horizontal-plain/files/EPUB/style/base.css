@@ -109,8 +109,8 @@ a.backlink {
 
 /* An illustration placed in the text: a block of its own, never split across
    pages. The height limit keeps a tall picture on one page; 95% rather than
-   100% leaves room for the reader's own margins. [checked: Kinoppy (vertical)]
-   [unverified: Kobo, Send to Kindle] */
+   100% leaves room for the reader's own margins. [checked: Kinoppy, Kobo (both vertical)]
+   [unverified: Send to Kindle] */
 div.illust {
   margin: 1em 0;
   text-align: center;

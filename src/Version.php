@@ -27,24 +27,24 @@ namespace MejiroEPUB;
 final class Version
 {
     /** The current release, SemVer `MAJOR.MINOR.PATCH`. */
-    public const string VERSION = '0.1.0';
+    public const string VERSION = '0.1.1';
 
     public const int MAJOR = 0;
     public const int MINOR = 1;
-    public const int PATCH = 0;
+    public const int PATCH = 1;
 
     private function __construct()
     {
     }
 
-    /** The version string, e.g. `"0.1.0"` — for logging and `>=` checks. */
+    /** The version string, e.g. `"0.1.1"` — for logging and `>=` checks. */
     public static function version(): string
     {
         return self::VERSION;
     }
 
     /**
-     * The generator string recorded in generated EPUBs, e.g. `"MejiroEPUB 0.1.0"`.
+     * The generator string recorded in generated EPUBs, e.g. `"MejiroEPUB 0.1.1"`.
      */
     public static function generator(): string
     {
